@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http&#58;&#47;&#47;www&#46;sitemaps&#46;org&#47;schemas&#47;sitemap&#47;0&#46;9">
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https&#58;&#47;&#47;technosol-ai-ps&#46;netlify&#46;app&#47;</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https&#58;&#47;&#47;technosol-ai-ps&#46;netlify&#46;app&#47;contact&#46;html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https&#58;&#47;&#47;technosol-ai-ps&#46;netlify&#46;app&#47;delivery&#46;html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https&#58;&#47;&#47;technosol-ai-ps&#46;netlify&#46;app&#47;privacy&#46;html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https&#58;&#47;&#47;technosol-ai-ps&#46;netlify&#46;app&#47;refunds&#46;html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https&#58;&#47;&#47;technosol-ai-ps&#46;netlify&#46;app&#47;terms&#46;html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.5</priority>
   </url>
