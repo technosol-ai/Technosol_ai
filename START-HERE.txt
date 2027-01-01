@@ -1,0 +1,51 @@
+TechnoSol_AI: setup and management
+
+GO LIVE (or UPDATE your existing site)
+1. github.com: sign up, create a PRIVATE repository.
+2. "uploading an existing file": drag in the folders "public" and "netlify" and the files netlify.toml and package.json. Commit.
+   Updating? Upload into the SAME repository so every file is replaced or added. Keep the same SITE_SECRET.
+3. app.netlify.com: Add new project > Import an existing project > GitHub > pick the repository > Deploy.
+4. Netlify > Project configuration > Environment variables. Add:
+   RAZORPAY_KEY_ID       (start with the TEST key, rzp_test_...)
+   RAZORPAY_KEY_SECRET
+   SITE_SECRET           (40 or more random characters; never change it later)
+   OWNER_PASSWORD        (16 or more characters, used nowhere else)
+   SUPPORT_CONTACT       (public email or phone)
+   SELLER_NAME           (your legal name)
+   SELLER_ADDRESS        (business address)
+   GRIEVANCE_OFFICER     (name, role, phone or email)
+   ALERT_URL             (optional: an https address that accepts a POST, to be told about new help
+                          requests, for example a private ntfy.sh topic. Only the request number is sent.)
+   With LIVE keys, buying stays closed until the four seller details are filled in.
+   GOOGLE_CLIENT_ID      (for "Sign in with Google", free; see below)
+5. Deploys > Trigger deploy.
+
+GOOGLE SIGN-IN
+a. console.cloud.google.com: create a project. Open "Google Auth Platform", fill in the app name and your email,
+   choose External audience, and publish the app.
+b. Clients > Create client > Web application. Under "Authorised JavaScript origins" add your exact site address,
+   for example https://yoursite.netlify.app (and your own domain if you have one). No slash at the end.
+c. Copy the Client ID into GOOGLE_CLIENT_ID in Netlify and redeploy. No client secret is needed.
+d. Test: Account > sign in, buy with a test key, then sign in on another phone. The tool must be there.
+
+TEST (do all of these before taking real money)
+6. Buy one feature with Razorpay test mode. The payment window must open and the tool must unlock by itself.
+7. Restore purchase in a private window with the same payment ID.
+8. Refund that test payment in Razorpay. Within about 10 minutes, reloading should end the access.
+9. Send a help request, then answer it from Owner login.
+10. Open yoursite/#owner > Check my website. Everything should be ticked except Live mode (and ALERT_URL if unused).
+11. Finish Razorpay verification, put in the LIVE keys, redeploy, and make one small real payment.
+    Policy pages for Razorpay: /terms /privacy /refunds /delivery /contact
+
+MANAGE
+- Daily: Owner login > Sales and help requests. Answer the oldest first. You promise a reply within 48 hours.
+- Buyer paid but nothing opened: ask for the payment ID (pay_...). They use "Restore purchase".
+- Errors: Netlify > Logs > Functions > api.
+- Refunds: do them in the Razorpay dashboard. Restore and access stop for that payment (a phone with no internet keeps it until it reconnects).
+- Five wrong owner passwords lock that connection for 15 minutes.
+- Change prices: edit price() in netlify/functions/api.mjs AND the price text in public/app.js and public/delivery.html.
+  Earlier buyers keep their access.
+- Never share the keys, SITE_SECRET or your password. Turn on two-step login for GitHub, Netlify and Razorpay.
+
+LEGAL: the policy pages are a draft, not legal advice. Have a lawyer check them, including India's data protection
+(DPDP) rules for under-18 users, which apply from 13 May 2027, and GST on your sales.
