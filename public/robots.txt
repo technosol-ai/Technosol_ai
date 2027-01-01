@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://technosol-ai-ps.netlify.app/sitemap.xml
